@@ -25,6 +25,20 @@
     </form>
 
     <p>Click <a href="/register">here</a> to sign up</p>
+
+    <div class="retro-modal">
+        <div class="modal-overlay"></div>
+        <x-retro-window title="My Projects" color="lavender">
+
+            <p>
+                Your projects will appear here.
+            </p>
+
+            <x-retro-button>
+                Create project
+            </x-retro-button>
+        </x-retro-window>
+    <div/>
 </div>
 
 @endsection
