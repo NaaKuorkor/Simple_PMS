@@ -1,3 +1,7 @@
+[x-cloak] {
+    display : none !important;
+}
+
 @layer components {
     .retro-button {
         @apply inline-flex items-center justify-center gap-2;
