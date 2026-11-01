@@ -12,24 +12,30 @@
             <form action="/" method="POST">
                 @csrf
                 <div class="flex flex-col gap-2">
-                    <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                        value="{{ old('email' )}}"
-                        class="rounded-xl bg-yellow-200 shadow-xl"
-                    />
+                    <div class="form-field">
+                        <label for="email" class="form-label">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            value="{{ old('email' )}}"
+                            class="form-input"
+                        />
+                    </div>
 
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        required
-                        class="rounded-xl bg-yellow-200 shadow-xl"
-                    />
+                    <div class="form-field">
+                        <label for="password" class="form-label"
+                            >Password</label
+                        >
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            class="form-input"
+                        />
+                    </div>
                 </div>
                 <div class="flex items-center py-5">
                     <x-retro-button type="submit" class="m-auto"

@@ -136,5 +136,32 @@
             );
         box-shadow: -3px -3px 5px rbg( 0 0 0 / 10%);
     }
+    .form-field {
+        @apply flex flex-col gap-2;
+    }
+    .form-label {
+        @apply text-sm font-bold;
+        color: var(--color-navy-950);
+    }
+    .form-input {
+        @apply w-full rounded-lg border-2 px-3 py-2.5;
+        background: var(--color-yellow-200);
+        border-color: var(--color-navy-500);
+        color: var(--color-navy-950);
+        box-shadow: 2px 2px 0 rgb(14 30 51 / 15%);
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .form-input: focus {
+        outline: none;
+        border-color:var(--color-blue-400);
+        box-shadow: 0 0 0 3px rgb( 217 67 54 / 20%);
+    }
+    .form-input:disabled {
+        @apply cursor-not-allowed opacity-60;
+    }
+    .form-input::placeholder {
+        color: var(--color-slate-500);
+        opacity:0.7;
+    }
 
 }
