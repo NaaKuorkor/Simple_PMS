@@ -1,4 +1,4 @@
-@extends ('layouts.app')
+@extends ('layouts.auth')
 
 @section ("content")
     <div class="flex items-center justify-center px-4 py-12 min-h-screen">
@@ -9,7 +9,7 @@
             @if (session('error'))
                 <div>{{ session('error') }}</div>
             @endif
-            <form action="/" method="POST">
+            <form action="{{ route('user.login')}}" method="POST">
                 @csrf
                 <div class="flex flex-col gap-2">
                     <div class="form-field">
@@ -20,11 +20,17 @@
                             name="email"
                             required
                             value="{{ old('email' )}}"
-                            class="form-input"
+                            class="form-input {{ $errors -> has('email') ? 'is-invalid' : ''}}"
                         />
+                        @error ('email')
+                            <p class="form-error">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="form-field">
+                        @error ('password')
+                            <p class="form-error">{{ $message }}</p>
+                        @enderror
                         <label for="password" class="form-label"
                             >Password</label
                         >
@@ -33,14 +39,15 @@
                             id="password"
                             name="password"
                             required
-                            class="form-input"
+                            class="form-input {{ $errors -> has('password') ? 'is-invalid' : ''}}"
                         />
+                        @error ('password')
+                            <p id="pwd-error" class="form-error">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
                 <div class="flex items-center py-5">
-                    <x-retro-button type="submit" class="m-auto"
-                        >Login</x-retro-button
-                    >
+                    <x-retro-button type="submit">Login</x-retro-button>
                 </div>
             </form>
 

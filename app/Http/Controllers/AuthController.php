@@ -87,7 +87,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             "email" => "email|required",
-            "password" => "string|required|min:8"
+            "password" => "string|required"
         ]);
 
         try {
@@ -116,7 +116,7 @@ class AuthController extends Controller
                 'trace' => $e->getTraceAsString()
             ]);
 
-            return back()->with('error', 'Login failed')->only('email');
+            return back()->with('error', 'Login failed')->onlyInput('email');
         }
     }
 
