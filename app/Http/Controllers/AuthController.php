@@ -93,10 +93,16 @@ class AuthController extends Controller
         try {
             $user = User::where('email', $data['email'])->first();
 
-            if (!$user || !Hash::check($data['password'], $user->password)) {
+            if (!$user) {
                 return back()->withErrors([
                     'email' =>  'Credentials do not match our records'
-                ])->onlyInput();
+                ]);
+            }
+
+            if (!Hash::check($data['password'], $user->password)) {
+                return back()->withErrors([
+                    'email' => 'Credentials do not match our records'
+                ])->onlyInput('email');
             }
 
             if (!$user->email_verified_at) {

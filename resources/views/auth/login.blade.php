@@ -46,7 +46,7 @@
                         @enderror
                     </div>
                 </div>
-                <div class="flex items-center py-5">
+                <div class="flex justify-center py-5">
                     <x-retro-button type="submit">Login</x-retro-button>
                 </div>
             </form>
