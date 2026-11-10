@@ -240,4 +240,31 @@
         position: relative;
         z-index: 1;
     }
+    /*Pending Task List Styling*/
+    .pending-task-list {
+        --task-panel-bg: var(--color-sky-100);
+        --task-panel-border: var(--color-sky-500);
+        --task-panel-text: var(--color-navy-950);
+        --task-panel-muted: var(--color-slate-500);
+
+        @apply w-full rounded-lg border-2 p-4;
+        background: var(--task-panel-bg);
+        color: var(--task-panel-text);
+        border: var(--task-panel-border);
+        box-shadow: 4px 5px 0 rgb(14 30 51 / 12%);
+    }
+    .pending-task-list-header {
+        @apply flex items-center gap-4 justify-between pb-3;
+        border-bottom: 2px solid var(--task-panel-border);
+    }
+    .pending-task-list-heading {
+        @apply flex items-center gap-2;
+    }
+    .pending-task-list-body {
+        @apply flex flex-col gap-3 pt-4;
+    }
+    .pending-task-list-empty {
+        @apply px-2 py-6 text-center text-sm;
+        color: var(--task-panel-muted);
+    }
 }

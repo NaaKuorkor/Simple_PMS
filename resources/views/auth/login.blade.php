@@ -53,15 +53,5 @@
 
             <p>Click <a href="/register">here</a> to sign up</p>
         </x-login-sticker>
-
-        <div class="flex flex-wrap gap-8 p-8">
-            <x-sticky-note color="sky">
-                <h2 class="text-xl font-extrabold">My First Note</h2>
-                <p class="mt-2">This is a sky sticky note</p>
-                <x-retro-button variant="lavender"
-                    >+ New Project</x-retro-button
-                >
-            </x-sticky-note>
-        </div>
     </div>
 @endsection
