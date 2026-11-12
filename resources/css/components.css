@@ -267,4 +267,29 @@
         @apply px-2 py-6 text-center text-sm;
         color: var(--task-panel-muted);
     }
+    /*Task item styling*/
+    .task-item{
+        @apply flex w-full cursor-pointer items-start gap-3 rounded-md p-3;
+        @apply border-b border-solid;
+        border-color: var(--task-panel-border);
+        transition: background-color 150ms ease;
+    }
+    .task-item:hover{
+        background-color: rgb(255 255 255 / 45%);
+    }
+    .task-item-checkbox {
+        @apply mt-1 size-4 shrink-0 cursor-pointer;
+        accent-color: var(--color-navy-400);
+    }
+    .task-item-details{
+        @apply flex min-w-0 flex-1 flex-col gap-1;
+    }
+    .task-item-title {
+        @apply text-sm ;
+        color: var(--task-panel-muted);
+    }
+    .task-item:has(.task-item-checkbox:checked).task-item-title{
+        @apply line-through;
+        opacity: 0.6;
+    }
 }

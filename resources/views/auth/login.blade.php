@@ -53,5 +53,24 @@
 
             <p>Click <a href="/register">here</a> to sign up</p>
         </x-login-sticker>
+
+        <div class="max-w-md p-6">
+            <x-pending-task-list title="Pending Tasks">
+                <x-task-item
+                    title="Finish the dashboard components"
+                    project="Red Potatoes"
+                />
+
+                <x-task-item
+                    title="Review the project creation flow"
+                    project="Red Potatoes"
+                />
+
+                <x-task-item
+                    title="Write the project documentation"
+                    project="Personal Projects"
+                />
+            </x-pending-task-list>
+        </div>
     </div>
 @endsection

@@ -1,3 +1,22 @@
+@props ([
+'title',
+'project' => null,
+'completed' => false
+])
+
 <div>
-    <!-- I begin to speak only when I am certain what I will say is not better left unsaid. - Cato the Younger -->
+    <label {{ $attributes->class(['task-item']) }}>
+        <input
+            type="checkbox"
+            class="task-item-checkbox"
+            @checked ($completed)
+        />
+        <span class="task-item-details">
+            <span class="task-item-title"> {{ $title }} </span>
+
+            @if ($project)
+                <span class="task-item-project"> {{ $project }} </span>
+            @endif
+        </span>
+    </label>
 </div>
