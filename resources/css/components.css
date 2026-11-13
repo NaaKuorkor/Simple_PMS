@@ -14,6 +14,18 @@
     .auth-content {
         @apply min-h-screen items-center justify-center;
     }
+    .dashboard-header{
+        @apply flex border-2 items-center justify-between gap-4 px-6 py-5 bg-sky-400;
+    }
+    .dashboard-welcome h1 {
+        @apply text-2xl font-bold;
+    }
+    .dashboard-welcome p {
+        @apply text-sm;
+    }
+    .dashboard-content {
+        @apply mx-auto w-full max-w-7xl px-6 py-6;
+    }
     .retro-button {
         @apply inline-flex items-center justify-center gap-2;
         @apply border-2 border-solid rounded-lg;

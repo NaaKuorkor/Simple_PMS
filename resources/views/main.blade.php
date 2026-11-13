@@ -1,8 +1,10 @@
-@extends ('layouts.app')
+@extends ('layouts.dashboard')
 
-@section('content')
+@section ('content')
     <div>
-        <button><a href="{{ route('projects.create')}}">Create Project</a></button>
+        <button>
+            <a href="{{ route('projects.create')}}">Create Project</a>
+        </button>
     </div>
 
 @endsection

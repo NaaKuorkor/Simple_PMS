@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'auth.login');
 Route::view('/login', 'auth.login')->name("login");
 Route::view('/register', 'auth.register')->name('register');
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::post('/login', [AuthController::class, 'login'])->name('user.login');
 Route::get('/verify_email/{id}', [AuthController::class, 'verifyEmail'])->middleware('signed')->name('verify.email');
