@@ -26,6 +26,20 @@
     .dashboard-content {
         @apply mx-auto w-full max-w-7xl px-6 py-6;
     }
+    .dashbord-grid {
+        @apply grid grid-cols-1 gap-8;
+    }
+    .projects-section {
+        @apply flex flex-col gap-6;
+    }
+    .tasks-section {
+        @apply w-full;
+    }
+    @media (min-width: 768px) {
+        .dashboard-grid {
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+        }
+    }
     .retro-button {
         @apply inline-flex items-center justify-center gap-2;
         @apply border-2 border-solid rounded-lg;
