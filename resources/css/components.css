@@ -26,7 +26,7 @@
     .dashboard-content {
         @apply mx-auto w-full max-w-7xl px-6 py-6;
     }
-    .dashbord-grid {
+    .dashboard-grid {
         @apply grid grid-cols-1 gap-8;
     }
     .projects-section {
