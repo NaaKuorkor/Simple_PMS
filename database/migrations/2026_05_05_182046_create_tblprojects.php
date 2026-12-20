@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->string('status');
+            $table->string('color_id');
             $table->boolean('deleted')->default(0);
             $table->string('createuser');
             $table->timestamp('createdate')->useCurrent();
