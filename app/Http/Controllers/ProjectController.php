@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Color;
 use App\Models\Project;
+use App\Models\Task;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +18,18 @@ class ProjectController extends Controller
         $projects = Project::all();
 
         return view('main', compact('projects'));
+    }
+
+    public function getDashboardData()
+    {
+        $projects = Project::with('color')->get();
+
+        $pendingTasks = Task::with('project')->where('status', 'pending')->get();
+
+        return response()->json([
+            'projects' => $projects,
+            'pending_tasks' => $pendingTasks
+        ]);
     }
 
     //Show form to create project
@@ -43,6 +57,8 @@ class ProjectController extends Controller
 
             $project_id = 'PR' . rand(100, 999);
 
+            $colors = Color::pluck('id');
+
             Project::create([
                 'project_id' => $project_id,
                 'user_id' => $user_id,
@@ -51,6 +67,7 @@ class ProjectController extends Controller
                 'start_date' => $deets['start_date'],
                 'end_date' => $deets['end_date'],
                 'status' => $deets['status'],
+                'color_id' => $colors->random(),
                 'createuser' => Auth::user()->email,
                 'createdate' => now(),
                 'modifyuser' => Auth::user()->email,
