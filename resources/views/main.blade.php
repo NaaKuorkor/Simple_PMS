@@ -1,9 +1,28 @@
 @extends ('layouts.dashboard')
 
 @section ('content')
-    <div class="dashboard-grid">
+    <div
+        class="dashboard-grid"
+        x-data="{
+        projects: [],
+    loading: true,
+
+    async loadDashboard(){
+    try{
+    const response = await window.axios.get('{{ route('dashboard.data')}}');
+
+    this.projects = response.data.projects;
+    }catch (error){
+    console.error('Failed to load dashboard:', error);
+    }finally {
+    this.loading = false;
+    }
+    }
+    }"
+        x-init="loadDashboard()"
+    >
         <section class="projects-section">
-            <div class="projects-list" x-data>
+            <div class="projects-list">
                 <template x-for="project in projects" :key="project.project_id">
                     <x-sticky-note>
                         <div class="project-card">
@@ -11,7 +30,7 @@
                             <p x-text="project.description"></p>
                             <div class="project-card-footer">
                                 <span>
-                                    <span x-text="projects.tasks_count"></span>
+                                    <span x-text="project.tasks_count"></span>
                                     Tasks
                                 </span>
                                 <button type="button">+</button>
@@ -20,7 +39,7 @@
                     </x-sticky-note>
                 </template>
 
-                <template x-if="projects.length === 0">
+                <template x-if="!loading && projects.length === 0">
                     <p class="projects-empty">What are you waiting for? Get yourself to work!</p>
                 </template>
             </div>
