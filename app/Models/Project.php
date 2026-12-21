@@ -34,6 +34,11 @@ class Project extends Model
         return $this->hasMany(Task::class, "project_id", "project_id");
     }
 
+    function color()
+    {
+        return $this->hasOne(Color::class, "id", "color_id");
+    }
+
     protected static function booted()
     {
         static::creating(function ($project) {

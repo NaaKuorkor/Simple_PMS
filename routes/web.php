@@ -29,6 +29,8 @@ Route::prefix('projects')->group(function () {
     Route::delete('/destroy/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 })->middleware("auth");
 
+Route::get('/dashboard/data', [ProjectController::class, 'getDashboardData'])->name('dashboard.data');
+
 //Task Routes
 //An easier way -> Route::resource('tasks', TaskController::class);
 Route::prefix('tasks')->group(function () {

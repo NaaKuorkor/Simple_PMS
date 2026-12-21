@@ -15,14 +15,12 @@ class ProjectController extends Controller
     //Show all projects
     public function index()
     {
-        $projects = Project::all();
-
-        return view('main', compact('projects'));
+        return view('main');
     }
 
     public function getDashboardData()
     {
-        $projects = Project::with('color')->get();
+        $projects = Project::with('color')->withCount('tasks')->get();
 
         $pendingTasks = Task::with('project')->where('status', 'pending')->get();
 
