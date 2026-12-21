@@ -1,23 +1,11 @@
 @props ([
-'color' => 'lime',
+'color' => '#C7E96A',
 ])
 
-@php
-    $colors = [
-'lime' => 'sticky-note-lime',
-'lavender' => 'sticky-note-lavender',
-'pink' => 'sticky-note-pink',
-'sky' => 'sticky-note-sky',
-'blue' => 'sticky-note-blue',
-'rose' => 'sticky-note-rose',
-'yellow' => 'sticky-note-yellow'
-];
-@endphp
-
 <div
-    {{ $attributes->class([
-    'sticky-note',
-    $colors[$color] ?? $colors['lime']
+    {{ $attributes->merge([
+    'class' => 'sticky-note',
+    'style' => 'background-color: {$color}'
     ])}}
 >
     <div class="sticky-note-content">{{ $slot }}</div>

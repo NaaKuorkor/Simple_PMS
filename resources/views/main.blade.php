@@ -24,7 +24,9 @@
         <section class="projects-section">
             <div class="projects-list">
                 <template x-for="project in projects" :key="project.project_id">
-                    <x-sticky-note>
+                    <x-sticky-note
+                        ::style="{backgroundColor: project.color.code}"
+                    >
                         <div class="project-card">
                             <h3 x-text="project.project_title"></h3>
                             <p x-text="project.description"></p>

@@ -209,7 +209,6 @@
         box-shadow: 0 0 0 2px rgb(216 67 54 / 15%);
     }
     .sticky-note {
-        background: var(--color-lime-500);
         position: relative;
         isolation: isolate;
         width: 100%;
@@ -224,28 +223,7 @@
         transition: transform 150ms ease;
         transform: rotate(-2deg);
     }
-    .sticky-note-lime {
-        background: var(--color-lime-500);
-    }
-    .sticky-note-pink {
-        background: var(--color-pink-500);
-    }
-    .sticky-note-lavender {
-        background: var(--color-lavender-500);
-    }
-    .sticky-note-blue {
-        background: var(--color-blue-500);
-    }
-    .sticky-note-sky {
-        background: var(--color-sky-500);
-    }
-    .sticky-note-rose {
-        background: var(--color-rose-500);
-    }
-    .sticky-note-yellow {
-        background: var(--color-yellow-500);
-    }
-    .sticky-note::after {
+        .sticky-note::after {
         content: '';
         position: absolute;
         bottom: 0;
@@ -259,7 +237,7 @@
             rgb(255 255 255 / 65%) 100%
             );
         box-shadow: -3px -3px 5px rgb( 0 0 0 / 10%);
-        clip-path: polygon(0 0. 100% 0, 100% 100%);
+        clip-path: polygon(0 0 100% 0, 100% 100%);
         pointer-events: none;
     }
     .sticky-note-content {
