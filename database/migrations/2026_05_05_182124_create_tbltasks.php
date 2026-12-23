@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('project_id');
             $table->foreign('project_id')->references('project_id')->on('tblprojects');
             $table->string('task_desc');
-            $table->enum('status', ['pending', 'completed', 'overdue']);
+            $table->enum('status', ['Pending', 'In Progress', 'Complete']);
             $table->boolean('deleted')->default(0);
             $table->string('createuser');
             $table->timestamp('createdate')->useCurrent();

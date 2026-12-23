@@ -6,6 +6,8 @@
         x-data="{
         projects: [],
     loading: true,
+    selectedProject: null,
+    showTaskWindow: false,
 
     async loadDashboard(){
     try{
@@ -17,7 +19,33 @@
     }finally {
     this.loading = false;
     }
+    },
+
+    async createTask(event) {
+    const form = event.target;
+    const formData = new FormData(form);
+
+    try {
+    const response = await window.axios.post(
+    form.action, formData
+    );
+
+    if(response.data.status === 'success'){
+    this.showTaskWindow = false;
+    this.selectedProject = null;
+
+    await this.loadDashboard();
     }
+    }catch (error) {
+    console.error('Task creation failed:', error);
+    }
+    },
+
+
+    openTaskWindow(project) {
+    this.selectedProject = project;
+    this.showTaskWindow = true;
+    },
     }"
         x-init="loadDashboard()"
     >
@@ -35,7 +63,12 @@
                                     <span x-text="project.tasks_count"></span>
                                     Tasks
                                 </span>
-                                <button type="button">+</button>
+                                <x-retro-button
+                                    variant="navy"
+                                    type="button"
+                                    @click="openTaskWindow(project)"
+                                    >+</x-retro-button
+                                >
                             </div>
                         </div>
                     </x-sticky-note>
@@ -54,6 +87,12 @@
         <section class="tasks-section">
             <x-pending-task-list isEmpty />
         </section>
+
+        <x-retro-window title="Add Task" x-show="showTaskWindow" x-cloak>
+            <h3 x-text="selectedProject?.project_title"></h3>
+
+            @include ('partials.task_form', ['task' => new \App\Models\Task()])
+        </x-retro-window>
     </div>
 
 @endsection

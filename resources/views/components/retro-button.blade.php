@@ -14,6 +14,7 @@
         'pink' => 'bg-pink-500 text-navy-500 border-pink-700',
         'yellow' => 'bg-yellow-500 text-navy-500 border-yellow-700',
         'mint' => 'bg-mint-500 text-navy-500 border-mint-700',
+        'navy' => "bg-navy-400 text-white border-navy-500",
     ];
 @endphp
 

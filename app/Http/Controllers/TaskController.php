@@ -77,7 +77,7 @@ class TaskController extends Controller
         try {
             $deets = $request->validate([
                 'task_desc' => 'required|string',
-                'status' => 'required|string|max:9',
+                'status' => 'required|in:Pending,In Progress,Complete',
             ]);
 
             $task->update($deets);
