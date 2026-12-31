@@ -88,11 +88,10 @@
             <x-pending-task-list isEmpty />
         </section>
 
-        <x-retro-window title="Add Task" x-show="showTaskWindow" x-cloak>
-            <h3 x-text="selectedProject?.project_title"></h3>
+        <x-modals.new-task-modal />
+        <x-modals.edit-task-modal />
 
-            @include ('partials.task_form', ['task' => new \App\Models\Task()])
-        </x-retro-window>
+        <x-modals.edit-project-modal />
     </div>
 
 @endsection

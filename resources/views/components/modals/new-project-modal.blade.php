@@ -1,6 +1,3 @@
-@extends ('layouts.app')
-
-@section ('content')
 <div>
     <div
         x-data="
@@ -44,25 +41,26 @@
                         type="date"
                         name="start_date"
                         id="start_date"
-                        value="{{ old('start_date)}}" />
+                        value="{{ old('start_date)}}"
+                    />
 
-                        <label for="end_date">End Date</label>
-                        <input type="date" name="end_date" id="end_date" value="{{ old('end_date')}}"/>
+                    <label for="end_date">End Date</label>
+                    <input type="date" name="end_date" id="end_date" value="{{ old('end_date')}}"/>
 
-                        <label for="status" name="status">Status</label>
-                        <select id="status" name="status">
-                            <option value="Pending" @selected(old('status')== 'Pending')>Pending</option>
-                            <option value="In Progress" @selected(old('status')=='In Progress')>In Progress</option>
-                            <option value="Complete" @selected(old('status')== 'Complete')>Complete</option>
-                        </select>
+                    <label for="status" name="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="Pending" @selected(old('status')== 'Pending')>Pending</option>
+                        <option value="In Progress" @selected(old('status')=='In Progress')>In Progress</option>
+                        <option value="Complete" @selected(old('status')== 'Complete')>Complete</option>
+                    </select>
 
-                        <button type="submit">Create Project</button>
-                    </form>
-                </x-retro-window>
-            </div>
+                    <button type="submit">Create Project</button>
+                </form>
+            </x-retro-window>
         </div>
     </div>
-@endsection
+</div>
+
 
 "
                     />
