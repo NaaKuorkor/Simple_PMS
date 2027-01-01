@@ -8,6 +8,7 @@
     loading: true,
     selectedProject: null,
     showTaskWindow: false,
+    showProjectWindow: false,
 
 
     async loadDashboard(){
@@ -22,10 +23,30 @@
     }
     },
 
+    async createProject(event) {
+    const form = event.target;
+    const formData = new FormData(form);
+     try {
+    const response = await window.axios.post(
+    form.action, formData
+    );
+
+    if(response.data.status === 'success'){
+    form.reset();
+    this.showProjectWindow = false;
+    await this.loadDashboard();
+
+    window.notyf.success('Project added successfully');
+    }
+    }catch (error) {
+    console.error('Project creation failed:', error);
+
+    window.notyf.error('Unable to create project. Please try again.');
+    }
+    },
+
     async createTask(event) {
     const form = event.target;
-console.log('Form action:', form.action);
-
     const formData = new FormData(form);
 
     try {
@@ -34,6 +55,8 @@ console.log('Form action:', form.action);
     );
 
     if(response.data.status === 'success'){
+    form.reset();
+
     this.showTaskWindow = false;
     this.selectedProject = null;
 
@@ -53,6 +76,10 @@ console.log('Form action:', form.action);
     this.selectedProject = project;
     this.showTaskWindow = true;
     },
+
+    openProjectWindow() {
+    this.showProjectWindow = true;
+    }
     }"
         x-init="loadDashboard()"
     >
@@ -85,8 +112,8 @@ console.log('Form action:', form.action);
                     <p class="projects-empty">What are you waiting for? Get yourself to work!</p>
                 </template>
             </div>
-            <div>
-                <x-retro-button>
+            <div class="add-project-container">
+                <x-retro-button type="button" @click="openProjectWindow()">
                     <span aria-hidden="true" class="text-xl">+</span>
                 </x-retro-button>
             </div>
@@ -97,7 +124,7 @@ console.log('Form action:', form.action);
 
         <x-modals.new-task-modal />
         <x-modals.edit-task-modal />
-
+        <x-modals.new-project-modal />
         <x-modals.edit-project-modal />
     </div>
 

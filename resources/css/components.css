@@ -30,11 +30,14 @@
         @apply grid grid-cols-1 gap-8;
     }
     .projects-section {
-        @apply flex flex-col gap-6;
+        @apply flex flex-col gap-6 h-full;
     }
     .projects-list {
         @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-6;
 
+    }
+    .add-project-container {
+        @apply flex justify-center w-full mt-auto ;
     }
     .tasks-section {
         @apply w-full;
