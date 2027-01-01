@@ -9,6 +9,7 @@
     selectedProject: null,
     showTaskWindow: false,
 
+
     async loadDashboard(){
     try{
     const response = await window.axios.get('{{ route('dashboard.data')}}');
@@ -23,6 +24,8 @@
 
     async createTask(event) {
     const form = event.target;
+console.log('Form action:', form.action);
+
     const formData = new FormData(form);
 
     try {
@@ -35,9 +38,13 @@
     this.selectedProject = null;
 
     await this.loadDashboard();
+
+    window.notyf.success('Task added successfully');
     }
     }catch (error) {
     console.error('Task creation failed:', error);
+
+    window.notyf.error('Unable to create task. Please try again.');
     }
     },
 

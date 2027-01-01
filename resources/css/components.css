@@ -175,7 +175,7 @@
         box-shadow: 2px 2px 0 rgb(14 30 51 / 15%);
         transition: border-color 150ms ease, box-shadow 150ms ease;
     }
-    .form-input: focus {
+    .form-input:focus {
         outline: none;
         border-color:var(--color-blue-400);
         box-shadow: 0 0 0 3px rgb( 217 67 54 / 20%);

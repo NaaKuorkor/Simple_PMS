@@ -34,14 +34,13 @@ class TaskController extends Controller
 
     public function store(Request $request, Project $project)
     {
+        $deets = $request->validate([
+
+            'task_desc' => 'required|string',
+            'status' => 'required|in:Pending,In Progress,Complete',
+        ]);
 
         try {
-
-            $deets = $request->validate([
-
-                'task_desc' => 'required|string',
-                'status' => 'required|string|max:9',
-            ]);
 
             $project->tasks()->create([
                 'project_id' => $project->project_id,
